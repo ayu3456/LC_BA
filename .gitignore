@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data & Output
+output/
+data/
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.yaml.bak
+*.txt
+!requirements.txt
+!README.md
+!configs/*.yaml
+
+# VS Code / IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Calibration results (if saved)
+calibration_*.yaml

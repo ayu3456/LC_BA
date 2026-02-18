@@ -1,0 +1,127 @@
+# ============================================================
+# Autonomous Robot Navigation - Main Configuration File
+# ============================================================
+
+# ─── System Mode ────────────────────────────────────────────
+system:
+  mode: "vo"                  # Options: "vo" | "slam"
+  log_level: "INFO"           # DEBUG | INFO | WARNING | ERROR
+  save_trajectory: true
+  output_dir: "output"
+  max_fps: 30
+
+# ─── Camera Configuration ───────────────────────────────────
+camera:
+  source: "webcam"            # webcam | video | dataset
+  device_id: 0                # Webcam device index
+  video_path: ""              # Path to video file
+  dataset_path: ""            # Path to EuRoC dataset
+  width: 640
+  height: 480
+  fps: 30
+
+  # Intrinsic calibration (example: standard webcam)
+  calibration:
+    fx: 458.654
+    fy: 457.296
+    cx: 367.215
+    cy: 248.375
+    k1: -0.28340811
+    k2: 0.07395907
+    p1: 0.00019359
+    p2: 1.76187114e-05
+
+# ─── Visual Odometry Configuration ──────────────────────────
+visual_odometry:
+  feature_detector: "ORB"     # ORB | SIFT | AKAZE
+  n_features: 2000
+  matcher: "BF"               # BF | FLANN
+  ratio_test: 0.75
+  min_matches: 10
+  ransac_threshold: 1.0
+  ransac_confidence: 0.999
+  min_inliers: 8
+
+# ─── SLAM Configuration ─────────────────────────────────────
+slam:
+  enabled: false
+  orbslam3_path: "/opt/ORB_SLAM3"
+  vocabulary_path: "/opt/ORB_SLAM3/Vocabulary/ORBvoc.txt"
+  config_path: "configs/orbslam3_mono.yaml"
+  mode: "monocular"           # monocular | stereo | rgbd
+  viewer: false               # Enable Pangolin viewer
+  timeout: 30                 # Seconds to wait for SLAM init
+
+# ─── Obstacle Detection Configuration ───────────────────────
+detection:
+  enabled: true
+  method: "opencv"            # opencv | yolo
+  yolo_model: "yolov8n.pt"
+  yolo_conf_threshold: 0.5
+  yolo_nms_threshold: 0.4
+  opencv_min_area: 500
+  opencv_blur_kernel: 21
+  danger_zone_ratio: 0.4      # Fraction of frame height for danger zone
+
+# ─── Navigation Configuration ───────────────────────────────
+navigation:
+  enabled: true
+  max_linear_speed: 0.5       # m/s
+  max_angular_speed: 1.0      # rad/s
+  obstacle_stop_distance: 0.5 # meters (estimated)
+  turn_threshold: 0.3         # Obstacle density threshold to trigger turn
+  forward_threshold: 0.1      # Obstacle density threshold to go forward
+
+# ─── Robot Controller Configuration ─────────────────────────
+robot:
+  mode: "mock"                # mock | serial | ros
+  serial_port: "/dev/ttyUSB0"
+  serial_baud: 115200
+  ros_cmd_topic: "/cmd_vel"
+  ros_odom_topic: "/odom"
+
+# ─── Visualization Configuration ────────────────────────────
+visualization:
+  enabled: true
+  show_camera_feed: true
+  show_trajectory: true
+  show_map: false             # Requires SLAM map points
+  trajectory_length: 500      # Max points to display
+  window_width: 1280
+  window_height: 720
+  dashboard_enabled: true
+
+# ─── Evaluation Configuration ───────────────────────────────
+evaluation:
+  enabled: false
+  ground_truth_path: ""
+  ate_threshold: 0.5          # meters
+  output_plots: true
+
+# ─── SLAM Backend Configuration ─────────────────────────────
+slam_backend:
+  enabled: true
+  enable_loop_closure: true
+  enable_bundle_adjustment: true
+  
+  # Keyframe conditions
+  keyframe_translation_threshold: 0.2    # meters
+  keyframe_rotation_threshold: 5.0       # degrees
+  keyframe_min_feature_overlap: 0.6      # ratio of matched features
+  keyframe_max_interval: 50              # frames
+  
+  # Loop detection
+  loop_min_matches: 40
+  loop_score_threshold: 0.05             # Similarity score
+  loop_candidates: 3                     # Check N best candidates
+  loop_min_id_diff: 100                  # Minimum ID distance for loop
+  
+  # Optimization
+  initial_prior_sigma_pos: 1e-4
+  initial_prior_sigma_rot: 1e-4
+  odometry_sigma_pos: 1e-2
+  odometry_sigma_rot: 1e-2
+  loop_sigma_pos: 0.1
+  loop_sigma_rot: 0.1
+  optimization_interval: 10              # Optimize every N new keyframes
+  use_gtsam: true                        # Use GTSAM for pose graph if available

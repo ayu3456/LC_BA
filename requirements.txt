@@ -1,0 +1,38 @@
+# ============================================================
+# AR-DRDO Autonomous Navigation System
+# Python Dependencies
+# ============================================================
+
+# ── Core Computer Vision ─────────────────────────────────────
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# ── Configuration ────────────────────────────────────────────
+PyYAML>=6.0
+
+# ── Visualization ────────────────────────────────────────────
+matplotlib>=3.7.0
+
+# ── Optional: Deep Learning (YOLO obstacle detection) ────────
+# Uncomment to enable YOLO-based detection:
+# torch>=2.0.0
+# torchvision>=0.15.0
+# ultralytics>=8.0.0
+
+# ── Optional: Serial Communication ───────────────────────────
+# Uncomment for serial robot control:
+# pyserial>=3.5
+
+# ── Optional: Intel RealSense ─────────────────────────────────
+# Uncomment for RealSense depth camera:
+# pyrealsense2>=2.54.0
+
+# ── Optional: Open3D (3D map visualization) ──────────────────
+# Uncomment for 3D point cloud visualization:
+# open3d>=0.17.0
+
+# ── SLAM Backend Optimization ────────────────────────────────
+gtsam>=4.2.0
+
+# ── Optional: ROS (install via apt, not pip) ─────────────────
+# sudo apt install ros-noetic-rospy ros-noetic-geometry-msgs
